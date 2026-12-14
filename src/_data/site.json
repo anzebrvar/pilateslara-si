@@ -45,7 +45,7 @@
   ],
   "form": {
     "action": "https://forms.pilateslara.si/kontakt",
-    "enabled": false,
+    "enabled": true,
     "_note": "Cloudflare Worker v mapi worker/. enabled=true, ko je Worker deployan; false = samo mailto/telefon."
   }
 }
