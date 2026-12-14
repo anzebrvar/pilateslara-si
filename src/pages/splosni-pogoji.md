@@ -29,6 +29,6 @@ Spletna stran pilateslara.si je informativna. Na njej ni spletne prodaje: prijav
 
 **Ta stran ne uporablja piškotkov in ne sledi obiskovalcem.** Ne uporablja analitike, oglasnih pikslov ali zunanjih pisav. Stran gostuje na GitHub Pages (GitHub Inc.), ki zaradi varnosti in delovanja beleži tehnične podatke, kot je naslov IP.
 
-Osebne podatke (ime, e-pošta, telefon, sporočilo), ki mi jih pošljete po e-pošti, telefonu, prek kontaktnega obrazca ali prijavnega obrazca, uporabim izključno za odgovor, prijavo na vadbo in izstavitev računa. Podatkov ne posredujem tretjim osebam za trženje. Kontaktni obrazec sporočilo posreduje prek storitve Web3Forms, prijave na vadbo pa obdeluje ponudnik Lime Booking.
+Osebne podatke (ime, e-pošta, telefon, sporočilo), ki mi jih pošljete po e-pošti, telefonu, prek kontaktnega obrazca ali prijavnega obrazca, uporabim izključno za odgovor, prijavo na vadbo in izstavitev računa. Podatkov ne posredujem tretjim osebam za trženje. Kontaktni obrazec sporočilo posreduje prek Cloudflare (e-pošta se ne shranjuje na strežniku), prijave na vadbo pa obdeluje ponudnik Lime Booking.
 
 Podatke hranim, dokler je to potrebno za izvedbo vadbe, oziroma toliko časa, kot zahteva zakonodaja (računi). Kadarkoli lahko zahtevate vpogled, popravek ali izbris svojih podatkov na [{{ site.email }}](mailto:{{ site.email }}). Pritožbo lahko vložite pri Informacijskem pooblaščencu RS (ip-rs.si).

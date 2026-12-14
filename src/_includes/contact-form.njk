@@ -1,13 +1,11 @@
-{%- if site.form.accessKey %}
-<form class="form card" action="{{ site.form.action }}" method="POST">
-  <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
-  <input type="hidden" name="subject" value="Novo sporočilo s pilateslara.si">
-  <input type="hidden" name="from_name" value="pilateslara.si">
-  <input type="hidden" name="redirect" value="{{ site.url }}/pages/hvala">
-  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label>Ime<input name="Ime" required autocomplete="name"></label>
-  <label>E-pošta<input type="email" name="email" required autocomplete="email"></label>
-  <label>Telefon <span class="muted">(neobvezno)</span><input type="tel" name="Telefon" autocomplete="tel"></label>
+{%- if site.form.enabled %}
+<form class="form card" id="obrazec" action="{{ site.form.action }}" method="POST" data-js-form>
+  <input type="hidden" name="_t" value="">
+  <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="form__msg" role="status" hidden></p>
+  <label>Ime<input name="Ime" required maxlength="100" autocomplete="name"></label>
+  <label>E-pošta<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+  <label>Telefon <span class="muted">(neobvezno)</span><input type="tel" name="Telefon" maxlength="40" autocomplete="tel"></label>
   <label>Zanima me
     <select name="Vadba">
       <option>Splošno vprašanje</option>
@@ -16,10 +14,34 @@
       <option>Darilni bon</option>
     </select>
   </label>
-  <label>Sporočilo<textarea name="Sporočilo" rows="5" required></textarea></label>
+  <label>Sporočilo<textarea name="Sporočilo" rows="5" required maxlength="5000"></textarea></label>
   <p class="small">Podatke uporabim samo za odgovor na tvoje sporočilo. <a href="/pages/splosni-pogoji#zasebnost">Zasebnost</a></p>
   <button class="btn" type="submit">Pošlji sporočilo</button>
 </form>
+<script>
+(function () {
+  var f = document.querySelector('[data-js-form]'); if (!f) return;
+  var msg = f.querySelector('.form__msg'), btn = f.querySelector('button');
+  var texts = {
+    ok: 'Hvala! Sporočilo je poslano, odgovorim ti v enem do dveh dneh.',
+    manjka: 'Izpolni ime, e-pošto in sporočilo.', email: 'Preveri e-poštni naslov.',
+    predolgo: 'Sporočilo je predolgo.', prevec: 'Preveč poskusov, poskusi čez minuto.',
+    def: 'Sporočila ni bilo mogoče poslati. Piši mi na {{ site.email }} ali pokliči {{ site.phone }}.'
+  };
+  function show(code, ok) { msg.hidden = false; msg.className = 'form__msg ' + (ok ? 'is-ok' : 'is-err'); msg.textContent = texts[code] || texts.def; }
+  f.elements._t.value = Date.now();
+  var err = new URLSearchParams(location.search).get('napaka'); if (err) show(err, false);
+  if (!window.fetch || !window.FormData) return; // brez JS/fetch: navaden POST + preusmeritev
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); btn.disabled = true; btn.textContent = 'Pošiljam …';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { show(d.code, d.ok); if (d.ok) f.reset(); })
+      .catch(function () { show('def', false); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Pošlji sporočilo'; f.elements._t.value = Date.now() - 5000; });
+  });
+})();
+</script>
 {%- else %}
 <div class="card form">
   <p>Piši mi na <a href="mailto:{{ site.email }}">{{ site.email }}</a> ali pokliči <a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a>.</p>

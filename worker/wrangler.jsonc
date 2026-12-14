@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pilateslara-forms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // forms.pilateslara.si: Cloudflare sam ustvari (proxied) DNS zapis ob deployu.
+  "routes": [{ "pattern": "forms.pilateslara.si", "custom_domain": true }],
+  "workers_dev": false,
+
+  // Pošiljanje samo na potrjene naslove iz Email Routinga (brezplačno).
+  // Ko Lara potrdi naslov: dodaj pilatesbylara@gmail.com sem in v vars.MAIL_TO.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["anze.brvar@gmail.com"],
+      "allowed_sender_addresses": ["obrazec@pilateslara.si"]
+    }
+  ],
+
+  // 5 sporočil na minuto na IP
+  "ratelimits": [
+    { "name": "RATE", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  "vars": {
+    "MAIL_TO": "anze.brvar@gmail.com",
+    "MAIL_FROM": "obrazec@pilateslara.si",
+    "SITE": "https://pilateslara.si",
+    "ALLOWED_ORIGINS": "https://pilateslara.si,https://www.pilateslara.si,https://test.pilateslara.si,http://test.pilateslara.si,http://localhost:8080"
+  }
+}

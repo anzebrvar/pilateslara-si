@@ -32,5 +32,5 @@ npm run build    # izhod v _site/
 
 - URL-ji podstrani ostajajo enaki kot na Shopify (`/pages/...`, `/blogs/news/...`), stari URL-ji trgovine
   preusmerijo na cenik (`src/_data/redirects.json`).
-- Kontaktni obrazec: v `src/_data/site.json` vpiši `form.accessKey` (Web3Forms). Prazno = samo mailto.
+- Kontaktni obrazec: Cloudflare Worker v `worker/` (glej `worker/README.md`); vklop z `form.enabled: true` v `src/_data/site.json`.
 - Brez piškotkov, brez analitike, brez zunanjih pisav → ni potrebe po cookie bannerju.

@@ -1,0 +1,14 @@
+{
+  "name": "pilateslara-forms",
+  "private": true,
+  "description": "Kontaktni obrazec za pilateslara.si (Cloudflare Worker → e-pošta)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  },
+  "type": "module"
+}

@@ -44,9 +44,8 @@
     }
   ],
   "form": {
-    "provider": "web3forms",
-    "action": "https://api.web3forms.com/submit",
-    "accessKey": "",
-    "_note": "Vpiši Web3Forms access key (web3forms.com, ključ za pilatesbylara@gmail.com). Prazno = obrazec skrit, ostane mailto/telefon."
+    "action": "https://forms.pilateslara.si/kontakt",
+    "enabled": false,
+    "_note": "Cloudflare Worker v mapi worker/. enabled=true, ko je Worker deployan; false = samo mailto/telefon."
   }
 }
