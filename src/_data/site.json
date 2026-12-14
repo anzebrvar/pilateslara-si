@@ -1,0 +1,52 @@
+{
+  "name": "Pilates Lara",
+  "tagline": "Začuti svoje telo",
+  "url": "https://pilateslara.si",
+  "lang": "sl",
+  "description": "Pilates v majhnih skupinah in individualno v Domžalah in Ljubljani: na blazini, na napravi reformer, za mamice po porodu in za dobro jutro. Licencirana inštruktorica Lara.",
+  "email": "pilatesbylara@gmail.com",
+  "phone": "041 517 123",
+  "phoneIntl": "+38641517123",
+  "booking": "https://form.lime-booking.com/sl/PilatesLara/tags",
+  "social": {
+    "instagram": "https://www.instagram.com/pilatesbylara",
+    "facebook": "https://www.facebook.com/pilatesbylara",
+    "youtube": "https://www.youtube.com/channel/UCFPEgftLmbFFaUc11ZIWSJg"
+  },
+  "company": {
+    "name": "Pilates Lara s.p.",
+    "street": "Staretova ulica 7",
+    "postal": "1235",
+    "city": "Radomlje",
+    "maticna": "8274452000",
+    "davcna": "SI 82864098"
+  },
+  "nav": [
+    {
+      "label": "Vadbe",
+      "url": "/#vadbe"
+    },
+    {
+      "label": "Urnik",
+      "url": "/pages/urnik"
+    },
+    {
+      "label": "Cenik",
+      "url": "/pages/pilates-cenik"
+    },
+    {
+      "label": "O meni",
+      "url": "/pages/moja-zgodba"
+    },
+    {
+      "label": "Kontakt",
+      "url": "/pages/kontakt"
+    }
+  ],
+  "form": {
+    "provider": "web3forms",
+    "action": "https://api.web3forms.com/submit",
+    "accessKey": "",
+    "_note": "Vpiši Web3Forms access key (web3forms.com, ključ za pilatesbylara@gmail.com). Prazno = obrazec skrit, ostane mailto/telefon."
+  }
+}

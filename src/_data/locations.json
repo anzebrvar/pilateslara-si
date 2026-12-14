@@ -1,0 +1,26 @@
+{
+  "ritual": {
+    "name": "Studio Ritual",
+    "town": "Domžale",
+    "street": "Cesta talcev 8",
+    "postal": "1230",
+    "city": "Domžale",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Cesta+talcev+8,+1230+Dom%C5%BEale"
+  },
+  "luna": {
+    "name": "Luna Studio",
+    "town": "Ljubljana",
+    "street": "Zaloška cesta 163",
+    "postal": "1000",
+    "city": "Ljubljana",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Zalo%C5%A1ka+cesta+163,+1000+Ljubljana"
+  },
+  "volfova": {
+    "name": "Pilates reformer studio",
+    "town": "Domžale",
+    "street": "Volfova ulica 16",
+    "postal": "1230",
+    "city": "Domžale",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Volfova+ulica+16,+1230+Dom%C5%BEale"
+  }
+}

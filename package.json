@@ -1,0 +1,12 @@
+{
+  "name": "pilateslara-si",
+  "private": true,
+  "description": "Statična stran pilateslara.si (Eleventy → GitHub Pages)",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

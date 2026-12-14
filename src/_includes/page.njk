@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+{%- from "schedule.njk" import slots %}
+{%- set cls = classes | findClass(classId) if classId %}
+<article class="page">
+  <header class="page__head{% if image %} page__head--img{% endif %}">
+    <div class="wrap page__head-in">
+      <div>
+        {%- if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h1>{{ heading or title }}</h1>
+        {%- if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+      </div>
+      {%- if image %}<img src="/img/{{ image }}.webp" alt="{{ imageAlt or '' }}" width="900" height="1350" class="page__img">{% endif %}
+    </div>
+  </header>
+  <div class="wrap page__body">
+    <div class="prose">
+{{ content | safe }}
+    </div>
+    {%- if cls %}
+    <aside class="card card--aside" aria-label="Termini">
+      <h2>Termini</h2>
+      {{ slots(cls, locations) }}
+      <a class="btn" href="{{ site.booking }}" rel="noopener">Prijava na vadbo</a>
+      <p class="small">Vprašanja: <a href="mailto:{{ site.email }}">{{ site.email }}</a> ali <a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a>. <a href="/pages/pilates-cenik">Cenik →</a></p>
+    </aside>
+    {%- elif showContact %}
+    <aside class="card card--aside" aria-label="Kontakt">
+      <h2>Prijava in vprašanja</h2>
+      <a class="btn" href="{{ site.booking }}" rel="noopener">Prijava na vadbo</a>
+      <p class="small"><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a></p>
+    </aside>
+    {%- endif %}
+  </div>
+</article>

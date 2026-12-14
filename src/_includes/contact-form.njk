@@ -1,0 +1,28 @@
+{%- if site.form.accessKey %}
+<form class="form card" action="{{ site.form.action }}" method="POST">
+  <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
+  <input type="hidden" name="subject" value="Novo sporočilo s pilateslara.si">
+  <input type="hidden" name="from_name" value="pilateslara.si">
+  <input type="hidden" name="redirect" value="{{ site.url }}/pages/hvala">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Ime<input name="Ime" required autocomplete="name"></label>
+  <label>E-pošta<input type="email" name="email" required autocomplete="email"></label>
+  <label>Telefon <span class="muted">(neobvezno)</span><input type="tel" name="Telefon" autocomplete="tel"></label>
+  <label>Zanima me
+    <select name="Vadba">
+      <option>Splošno vprašanje</option>
+      {%- for c in classes %}<option>{{ c.title }}</option>{% endfor %}
+      <option>8-mesečni program</option>
+      <option>Darilni bon</option>
+    </select>
+  </label>
+  <label>Sporočilo<textarea name="Sporočilo" rows="5" required></textarea></label>
+  <p class="small">Podatke uporabim samo za odgovor na tvoje sporočilo. <a href="/pages/splosni-pogoji#zasebnost">Zasebnost</a></p>
+  <button class="btn" type="submit">Pošlji sporočilo</button>
+</form>
+{%- else %}
+<div class="card form">
+  <p>Piši mi na <a href="mailto:{{ site.email }}">{{ site.email }}</a> ali pokliči <a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a>.</p>
+  <a class="btn" href="mailto:{{ site.email }}?subject=Vpra%C5%A1anje%20s%20pilateslara.si">Napiši e-pošto</a>
+</div>
+{%- endif %}

@@ -1,0 +1,107 @@
+---
+layout: base.njk
+isHome: true
+permalink: /index.html
+---
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="/img/hero-sm.webp">
+    <img src="/img/hero.webp" alt="Lara v raztezanju na blazini na leseni ploščadi ob vodi" width="1800" height="1198" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#fff">Pilates Lara · Domžale in Ljubljana</p>
+    <h1>Začuti svoje telo skozi gibanje.</h1>
+    <p>Prostor, ustvarjen za ženske, ki želijo skozi gibanje razvijati moč, ravnovesje in stik s svojim telesom.</p>
+    <div class="hero__cta">
+      <a class="btn" href="{{ site.booking }}" rel="noopener">Prijava na vadbo</a>
+      <a class="btn btn--ghost" href="/pages/urnik">Urnik vadb</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Pilates kot redna praksa</p>
+      <h2>Moč, stabilnost in notranje ravnovesje</h2>
+      <p>Skozi redno pilates vadbo bomo raziskovale različne plati ženskosti: moč, stabilnost, gibljivost, ustvarjalnost, samozavest, lahkotnost, strast in notranje ravnovesje.</p>
+      <ul class="pills"><li>Majhna skupina</li><li>Umirjen tempo</li><li>Redna praksa</li></ul>
+      <p><strong>Ne rabiš biti v formi, dovolj je, da prideš.</strong></p>
+      <p><a class="btn btn--ghost" href="/pages/8-mesecni-pilates-program">8-mesečni program sezone 2026/27</a></p>
+    </div>
+    <img src="/img/skupina-1.webp" alt="Vadba pilatesa na blazini v svetlem studiu" width="1400" height="933" loading="lazy" style="aspect-ratio:3/2">
+  </div>
+</section>
+
+<section class="section section--tint" id="vadbe">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Vadbe</p>
+      <h2>Izberi vadbo zase</h2>
+      <p class="muted">Vadbe na blazini potekajo v skupinah do 6 oseb, na reformerju do 4. Vsaka traja 55 minut.</p>
+    </div>
+    <div class="grid grid--3">
+      {%- for c in classes %}
+      <article class="card class-card">
+        <img src="/img/{{ c.image }}.webp" alt="" width="900" height="1350" loading="lazy">
+        <div class="class-card__body">
+          <h3><a href="{{ c.url }}">{{ c.title }}</a>{% if c.badge %}<span class="badge">{{ c.badge }}</span>{% endif %}</h3>
+          <p>{{ c.lead }}</p>
+          <ul class="pills">{% for t in c.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          <span class="more">Preberi več →</span>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><p class="eyebrow">Mnenja vadečih</p><h2>Kaj pravijo dekleta</h2></div>
+    <div class="quotes">
+      <figure class="quote"><p>»Super inštruktorica pilatesa, ki se res poglobi in razume bistvo gibanja. Zame ene boljših pilates vadb, kjer Lara s svojo prisotnostjo in umirjenostjo zame samo še doda piko na i.«</p><cite>Brina</cite></figure>
+      <figure class="quote"><p>»Že na prvem treningu se občuti tvoja velika ljubezen do pilatesa … tvoj glas, tvoja razlaga, tvoje vodenje vsaj meni da veliko moči, da trening speljem do konca.«</p><cite>Nina</cite></figure>
+      <figure class="quote"><p>»Po tvojem treningu se počutim prijetno utrujena, najbolj pa ti je na koncu treninga hvaležen moj hrbet.«</p><cite>Nina</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap split">
+    <img src="/img/lara.webp" alt="Lara, inštruktorica pilatesa, z zvito blazino" width="1000" height="1503" loading="lazy">
+    <div>
+      <p class="eyebrow">O meni</p>
+      <h2>Sem Lara</h2>
+      <p>Licencirana inštruktorica pilatesa in varne vadbe v nosečnosti in po porodu, in predvsem mama. Pravo vrednost gibanja sem spoznala, ko sem se sama soočila z bolečinami v hrbtenici, tudi skozi nosečnost in materinstvo.</p>
+      <p>Strast do pilatesa je tista, ki jo boste začutili na mojih urah vadbe. Profesionalnost kombiniram s sproščenim vzdušjem in individualnim pristopom, ker želim, da je vsaka ponovitev kontrolirana in vsak gib pravilno izveden.</p>
+      <p><a class="btn btn--ghost" href="/pages/moja-zgodba">Moja zgodba</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><p class="eyebrow">Blog</p><h2>Iz bloga</h2></div>
+    <div class="post-list">
+      {%- for post in collections.blog %}
+      <article class="card class-card">
+        <img src="/img/{{ post.data.image }}.webp" alt="" width="900" height="1350" loading="lazy">
+        <div class="class-card__body">
+          <p class="post-meta">{{ post.date | dateSl }}</p>
+          <h3><a href="{{ post.url | cleanUrl }}">{{ post.data.title }}</a></h3>
+          <p>{{ post.data.description }}</p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Pridi takšna, kot si.</h2>
+    <p>Tvoje telo ne rabi popolnosti, rabi pozornost, nežnost in gibanje, ki ga podpira.</p>
+    <a class="btn" href="{{ site.booking }}" rel="noopener">Prijava na vadbo</a>
+  </div>
+</section>

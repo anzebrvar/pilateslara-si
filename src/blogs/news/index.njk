@@ -1,0 +1,23 @@
+---
+layout: page.njk
+permalink: /blogs/news/index.html
+title: Blog
+eyebrow: Blog
+lead: Zapisi o pilatesu, hrbtenici in gibanju.
+description: "Blog Pilates Lara: zapisi o pilatesu, zdravi hrbtenici in gibanju."
+tags: []
+eleventyComputed:
+  layout: page.njk
+---
+<div class="post-list">
+{%- for post in collections.blog %}
+  <article class="card class-card">
+    <img src="/img/{{ post.data.image }}.webp" alt="" width="900" height="1350" loading="lazy">
+    <div class="class-card__body">
+      <p class="post-meta">{{ post.date | dateSl }}</p>
+      <h3><a href="{{ post.url | cleanUrl }}">{{ post.data.title }}</a></h3>
+      <p>{{ post.data.description }}</p>
+    </div>
+  </article>
+{%- endfor %}
+</div>

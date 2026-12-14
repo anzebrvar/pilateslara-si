@@ -1,0 +1,11 @@
+{%- macro slots(cls, locations) %}
+{%- if cls.slots.length %}
+<ul class="slots">
+{%- for s in cls.slots %}{% set l = locations[s.loc] %}
+  <li><span class="slots__day">{{ s.day }}</span> <span class="slots__time">{{ s.time }}</span> <span class="slots__loc"><a href="{{ l.maps }}" rel="noopener">{{ l.town }}, {{ l.name }}</a></span></li>
+{%- endfor %}
+</ul>
+{%- else %}
+<p class="muted">Termin po dogovoru, v Domžalah ali Ljubljani.</p>
+{%- endif %}
+{%- endmacro %}

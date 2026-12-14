@@ -1,0 +1,74 @@
+[
+  {
+    "id": "antistress",
+    "title": "Antistress pilates",
+    "url": "/pages/pilates-v-skupini-antistress-pilates",
+    "image": "antistress",
+    "lead": "Nežna Mind & Body vadba za zdravo hrbtenico, močan center in umirjen um.",
+    "tags": ["Na blazini", "Nizka do srednja intenzivnost", "55 min"],
+    "slots": [
+      { "loc": "ritual", "day": "Sreda", "time": "9.00" },
+      { "loc": "ritual", "day": "Petek", "time": "7.15" },
+      { "loc": "luna", "day": "Torek", "time": "7.15" }
+    ]
+  },
+  {
+    "id": "jutro",
+    "title": "Pilates za dobro jutro",
+    "url": "/pages/pilates-v-skupini-pilates-za-dobro-jutro",
+    "image": "jutro",
+    "lead": "Nežen zagon za telo, um in energijo dneva. Primerno tudi za popolne začetnike.",
+    "tags": ["Na blazini", "Umirjen tempo", "45–55 min"],
+    "slots": [
+      { "loc": "ritual", "day": "Sreda", "time": "8.15" },
+      { "loc": "ritual", "day": "Petek", "time": "7.15" },
+      { "loc": "luna", "day": "Torek", "time": "7.15" }
+    ]
+  },
+  {
+    "id": "podjetnice",
+    "title": "Pilates za podjetnice",
+    "badge": "Novo",
+    "url": "/pages/pilates-v-skupini-power-pilates",
+    "image": "podjetnice",
+    "lead": "Tvoj prostor za gibanje, umiritev in novo energijo, s čajem in mini mentorskim pogovorom po vadbi.",
+    "tags": ["Majhna skupina", "Umirjen tempo", "Prostor zase"],
+    "slots": [
+      { "loc": "ritual", "day": "Petek", "time": "8.15" },
+      { "loc": "luna", "day": "Četrtek", "time": "9.00" }
+    ]
+  },
+  {
+    "id": "mamice",
+    "title": "Vadba za mamice",
+    "url": "/pages/vadba-za-mamice",
+    "image": "mamice",
+    "lead": "Nežna in učinkovita vadba za obnovo telesa po porodu, tudi po carskem rezu.",
+    "tags": ["Medenično dno", "Majhna skupina", "Čaj po vadbi"],
+    "slots": [
+      { "loc": "ritual", "day": "Sreda", "time": "10.30" },
+      { "loc": "luna", "day": "Četrtek", "time": "10.00" }
+    ]
+  },
+  {
+    "id": "reformer",
+    "title": "Pilates na napravah (reformer)",
+    "url": "/pages/pilates-v-skupini-pilates-na-napravah",
+    "image": "reformer",
+    "lead": "Natančna in telesu prijazna vadba z uporom vzmeti. Za držo, močno jedro in razbremenjene sklepe.",
+    "tags": ["Reformer", "Skupina do 4 oseb", "55 min"],
+    "slots": [
+      { "loc": "volfova", "day": "Ponedeljek", "time": "7.30, 8.30, 9.30" },
+      { "loc": "volfova", "day": "Sreda", "time": "7.30, 8.30, 9.30" }
+    ]
+  },
+  {
+    "id": "individualno",
+    "title": "Individualni pilates trening",
+    "url": "/pages/individualne-vadbe",
+    "image": "individualno",
+    "lead": "Popolnoma prilagojena vadba za hitrejši napredek, rehabilitacijo ali poglobljeno delo na telesu.",
+    "tags": ["1 na 1", "Po dogovoru", "Blazina ali naprave"],
+    "slots": []
+  }
+]

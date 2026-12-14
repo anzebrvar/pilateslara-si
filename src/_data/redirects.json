@@ -1,0 +1,13 @@
+[
+  { "from": "/collections/pilates-trgovina.html", "to": "/pages/pilates-cenik" },
+  { "from": "/collections/frontpage.html", "to": "/" },
+  { "from": "/collections/all.html", "to": "/pages/pilates-cenik" },
+  { "from": "/products/darilni-bon.html", "to": "/pages/pilates-cenik#darilni-bon" },
+  { "from": "/products/paket-1-mesec-4-online-pilates-treningi.html", "to": "/pages/pilates-cenik" },
+  { "from": "/cart.html", "to": "/" },
+  { "from": "/pages/contact.html", "to": "/pages/kontakt" },
+  { "from": "/policies/privacy-policy.html", "to": "/pages/splosni-pogoji#zasebnost" },
+  { "from": "/policies/terms-of-service.html", "to": "/pages/splosni-pogoji" },
+  { "from": "/policies/refund-policy.html", "to": "/pages/splosni-pogoji" },
+  { "from": "/blogs/news/tagged.html", "to": "/blogs/news/" }
+]

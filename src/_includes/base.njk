@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " · " + site.name) if title and not isHome else (site.name + " · Pilates v Domžalah in Ljubljani") %}
+{%- set pageDesc = description or site.description %}
+{%- set canonical = site.url + (page.url | cleanUrl) %}
+{%- set ogImage = site.url + "/img/" + ((image + ".webp") if image else "og.jpg") %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:type" content="{{ 'article' if date and tags and 'blog' in tags else 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf6f2">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+{%- if isHome %}
+<script type="application/ld+json">{{ schema | dump | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#vsebina">Preskoči na vsebino</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" aria-label="{{ site.name }}, domov"><img src="/img/logo.png" alt="{{ site.name }}, začuti svoje telo" width="180" height="81"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meni" aria-label="Meni"><span></span><span></span><span></span></button>
+    <nav class="menu" id="meni" aria-label="Glavni meni">
+      {%- for item in site.nav %}
+      <a href="{{ item.url }}"{% if page.url | cleanUrl == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor %}
+      <a class="btn btn--sm" href="{{ site.booking }}" rel="noopener">Prijava na vadbo</a>
+    </nav>
+    <script>document.querySelector('.menu-btn').addEventListener('click',function(){var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('menu-open',!o)})</script>
+  </div>
+</header>
+<main id="vsebina">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <img src="/img/logo.png" alt="" width="150" height="67" class="foot__logo">
+      <p>Pilates v majhnih skupinah in individualno, v Domžalah in Ljubljani.</p>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+      <a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a></p>
+      <p><a href="{{ site.booking }}" rel="noopener">Prijava na vadbo →</a></p>
+    </div>
+    <div>
+      <h2>Več</h2>
+      <p><a href="/pages/kaj-je-pilates">Kaj je pilates</a><br>
+      <a href="/pages/8-mesecni-pilates-program">8-mesečni program</a><br>
+      <a href="/blogs/news/">Blog</a><br>
+      <a href="/pages/splosni-pogoji">Splošni pogoji in zasebnost</a></p>
+    </div>
+    <div>
+      <h2>Sledi mi</h2>
+      <p><a href="{{ site.social.instagram }}" rel="noopener">Instagram</a><br>
+      <a href="{{ site.social.facebook }}" rel="noopener">Facebook</a><br>
+      <a href="{{ site.social.youtube }}" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>© {{ build.year }} {{ site.company.name }}, {{ site.company.street }}, {{ site.company.postal }} {{ site.company.city }}. Stran ne uporablja piškotkov.</p>
+  </div>
+</footer>
+</body>
+</html>
